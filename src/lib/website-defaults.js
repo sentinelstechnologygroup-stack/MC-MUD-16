@@ -9,7 +9,6 @@ export const WEBSITE_DEFAULTS = {
       "service_basis": "Not specified",
       "service_start": "",
       "source_document": "/migrated/minutes-of-september-8-2026.pdf",
-      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
       "uses_district_contact": true
     },
     {
@@ -21,7 +20,6 @@ export const WEBSITE_DEFAULTS = {
       "service_basis": "Not specified",
       "service_start": "",
       "source_document": "/migrated/minutes-of-september-8-2026.pdf",
-      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
       "uses_district_contact": true
     },
     {
@@ -33,7 +31,6 @@ export const WEBSITE_DEFAULTS = {
       "service_basis": "Not specified",
       "service_start": "",
       "source_document": "/migrated/minutes-of-september-8-2026.pdf",
-      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
       "uses_district_contact": true
     },
     {
@@ -45,7 +42,6 @@ export const WEBSITE_DEFAULTS = {
       "service_basis": "Appointed",
       "service_start": "July 14, 2026",
       "source_document": "/migrated/minutes-of-september-8-2026.pdf",
-      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
       "service_source_document": "/migrated/minutes-of-july-14-2026.pdf",
       "uses_district_contact": true
     },
@@ -58,7 +54,6 @@ export const WEBSITE_DEFAULTS = {
       "service_basis": "Not specified",
       "service_start": "",
       "source_document": "/migrated/minutes-of-september-8-2026.pdf",
-      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
       "uses_district_contact": true
     }
   ],
