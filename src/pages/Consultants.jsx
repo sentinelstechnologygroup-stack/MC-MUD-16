@@ -1,7 +1,7 @@
 import { useWebsiteContent } from "@/lib/website-content";
 import { originalPhoto } from "@/lib/migrated-assets";
 import { useEffect, useState } from "react";
-import { Phone, Mail, Globe, MapPin, User } from "lucide-react";
+import { Phone, Mail, MapPin, User } from "lucide-react";
 import { district } from "@/api/districtClient";
 import SectionHead from "@/components/SectionHead";
 
@@ -69,19 +69,7 @@ export default function Consultants() {
                   </a>
                 </p>
               )}
-              {c.website && (
-                <p className="flex items-center gap-2">
-                  <Globe className="w-4 h-4 shrink-0" />
-                  <a
-                    href={c.website}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="hover:text-[#0c617b] break-all"
-                  >
-                    Website
-                  </a>
-                </p>
-              )}
+
             </div>
           </div>
         ))}

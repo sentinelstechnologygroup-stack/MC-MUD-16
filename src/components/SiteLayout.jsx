@@ -3,7 +3,7 @@ import { useWebsiteContent } from "@/lib/website-content";
 import { DistrictContacts, PublicAlert, TaxUpdate } from "@/components/ManagedContent";
 import { useEffect, useState } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router-dom";
-import { Menu, X, Facebook } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { useCookieConsent } from "@/components/CookieConsent";
 
 const NAV = [
@@ -105,14 +105,6 @@ export default function SiteLayout() {
               Montgomery County Municipal Utility District #16
             </h3>
             <div className="mt-5 text-[#d4e5e9] [&_div]:text-inherit [&_div]:space-y-2"><DistrictContacts/></div>
-            <a
-              href={contacts.facebook}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-2 mt-5 text-sm text-[#d4e5e9] hover:text-[#71d1d9] transition-colors"
-            >
-              <Facebook className="w-4 h-4" /> Facebook
-            </a>
           </div>
           <div>
             <p className="text-xs font-semibold tracking-[0.08em] uppercase text-[#71d1d9] mb-4">Explore</p>

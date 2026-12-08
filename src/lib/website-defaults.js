@@ -62,10 +62,10 @@ export const WEBSITE_DEFAULTS = {
     "email": "ggomez@coatsrose.com",
     "address": "White Oak Lane, Splendora, Texas 77372",
     "mailing": "c/o Coats Rose, PC, 9 Greenway Plaza, Suite 1000, Houston, TX 77046",
-    "facebook": "https://www.facebook.com/1763123883738201",
+    "facebook": "",
     "ada_contact": "",
     "stormwater_contact": "",
-    "show_map": true,
+    "show_map": false,
     "map_embed_url": "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3448.2083140594955!2d-95.17194052444016!3d30.202601374844345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x864750e406c1ac65%3A0xdd3264b949b9a654!2sWhite%20Oak%20Ln%2C%20Texas%2077372!5e0!3m2!1sen!2sus!4v1791659628438!5m2!1sen!2sus"
   },
   "tax_update": {
