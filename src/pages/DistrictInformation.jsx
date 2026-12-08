@@ -61,7 +61,6 @@ export default function DistrictInformation() {
               <a className="block underline text-[#0c617b] break-words" href={'mailto:' + contacts.email}>{contacts.email}</a>
             </div> : m.public_contact && <p className="text-sm mt-2">{m.public_contact}</p>}
             {m.service_basis&&m.service_basis!=="Not specified"&&<p className="text-sm mt-2">{m.service_basis}{m.service_start?" · Service began "+m.service_start:""}</p>}
-            {m.source_document&&<a className="text-sm underline text-[#0c617b] mt-2 block" href={m.source_document} target="_blank" rel="noreferrer">Supporting official record (PDF)</a>}
             {m.service_source_document && <a className="text-sm underline text-[#0c617b] mt-2 block" href={m.service_source_document} target="_blank" rel="noreferrer">Appointment record (PDF)</a>}
 
           </div>
