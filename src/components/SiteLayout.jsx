@@ -128,7 +128,6 @@ export default function SiteLayout() {
         </div>
         <div className="max-w-7xl mx-auto mt-8 pt-4 border-t border-white/10 text-xs text-[#a9c4cb] flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
           <p>© {new Date().getFullYear()} Montgomery County Municipal Utility District #16. All Rights Reserved.</p>
-          <Link to="/staff-portal" className="underline hover:text-white shrink-0">Staff portal</Link>
         </div>
         <nav aria-label="Accessibility and legal notices" className="max-w-7xl mx-auto mt-5 flex flex-wrap justify-center gap-x-6 gap-y-3 text-sm text-[#d4e5e9] underline"><Link to="/accessibility">ADA & Accessibility</Link><Link to="/privacy-notice">Privacy Notice</Link><Link to="/terms-of-use">Terms of Use</Link><button type="button" onClick={openPreferences} className="underline text-left">Cookie preferences</button></nav>
       </footer>
