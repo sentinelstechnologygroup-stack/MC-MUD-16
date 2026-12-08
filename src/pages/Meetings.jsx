@@ -81,7 +81,7 @@ export default function Meetings() {
       {error && <p role="alert" className="mb-6 text-red-900">Meeting records could not be loaded. Refresh or contact the district for the current notice.</p>}
       <p className="text-muted-foreground mb-8 max-w-2xl">
         Each posted agenda provides the meeting location, time and attendance instructions.
-        Confirm those details before attending; locations and arrangements may change.
+        Confirm those details before attending; locations and arrangements may change. Regular meetings for 2027 are scheduled for the second Tuesday of each month at 7 p.m. Agendas will be posted when available. Minutes and other meeting documents will be uploaded after each meeting. Special meetings will be added as scheduled.
       </p>
 
       <div className="grid grid-cols-1 lg:grid-cols-[1.3fr_1fr] gap-8">

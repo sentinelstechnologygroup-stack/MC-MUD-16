@@ -1306,6 +1306,138 @@
       "time": "See minutes",
       "location": "See minutes",
       "notes": "Consult the original meeting record for details."
+    },
+    {
+      "id": "district-meeting-2027-01-12",
+      "date": "2027-01-12",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-02-09",
+      "date": "2027-02-09",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-03-09",
+      "date": "2027-03-09",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-04-13",
+      "date": "2027-04-13",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-05-11",
+      "date": "2027-05-11",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-06-08",
+      "date": "2027-06-08",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-07-13",
+      "date": "2027-07-13",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-08-10",
+      "date": "2027-08-10",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-09-14",
+      "date": "2027-09-14",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-10-12",
+      "date": "2027-10-12",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-11-09",
+      "date": "2027-11-09",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
+    },
+    {
+      "id": "district-meeting-2027-12-14",
+      "date": "2027-12-14",
+      "type": "regular",
+      "status": "scheduled",
+      "title": "Regular Meeting",
+      "time": "7:00 p.m.",
+      "location": "Location to be confirmed in the agenda",
+      "agenda_url": "",
+      "notes": "Scheduled for the second Tuesday of the month. The agenda will be posted when available. Minutes and other meeting documents will be uploaded after the meeting. Special meetings will be added when scheduled."
     }
   ],
   "TaxRate": [
