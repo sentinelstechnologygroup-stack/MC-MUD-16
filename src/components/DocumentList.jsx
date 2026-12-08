@@ -32,6 +32,7 @@ export default function DocumentList({ documents, loading }) {
               {d.description && (
                 <p className="text-sm text-muted-foreground italic">{d.description}</p>
               )}
+              {d.approval_source_document && <a href={d.approval_source_document} target="_blank" rel="noreferrer" className="block mt-2 text-sm underline text-[#0c617b]">View budget approval record (PDF)</a>}
             </div>
           </div>
           <a

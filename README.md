@@ -26,6 +26,14 @@ Keep `.env.local`, `.vercel`, private exports and temporary migration material o
 
 ## District review
 
+December 8 update: imported 13 additional original PDFs from Jonathan Currey (11 agendas and two minutes), bringing the snapshot to 93 records. Eleven supplied files were exact duplicates. All five director cards now use the confirmed shared Coats Rose contact. See `audits/2026-12-08-import-manifest.json`. Three agendas with printed 2024/filename 2025 date conflicts and the September 9, 2025 agenda containing a conflicting FY2026 budget remain on hold. The December 12 meeting request and notice-removal request remain unresolved. No tax or budget figures were changed. The December 4 review below is historical.
+
+The December 4, 2026 board-review update imports 22 additional public PDF records from the current district website and District Directory without changing the original files or site design. The library now contains 80 snapshot records, with the additional original stormwater resources merged as before. Source URLs, byte counts and SHA-256 hashes are recorded in `audits/2026-12-04-import-manifest.json`. The original audit and current board-review status are under `audits/` and are not public website pages.
+
+The District Information page now includes FY2025–FY2027 operating budgets, calculated year-over-year changes, sourced tax components, debt-revenue estimates labeled by tax year, and meeting-location petition information. Meetings include the newly found March–September minutes and November/December notices, including the December 8 board-review agenda. Original records and existing links remain intact.
+
+This update is not a legal compliance certification or authorization to replace the current site. Before cutover, resolve the 2026 M&O discrepancy in the September 8 minutes (printed $0.781 versus $0.718 in the FY2027 budget), obtain the signed levy/proposal records and fiscal-year debt-service budgets, reconcile the 2025/2026 meeting register and missing records, confirm board terms/contacts and statutory applicability, and verify the bill notice and state reporting. The August 11 minutes record approval of next year's budget with amendments; the September 8 minutes record the $0.988 total tax-rate adoption and Board offices; the July 14 minutes record Kathy McDonald's appointment. Directory-listed terms remain attributed to that listing until certified district term records are supplied.
+
 ## Cookies, map and contact delivery
 
 The accept/decline notice stores the visitor's choice for 180 days. Google Maps loads only after acceptance; the footer's Cookie preferences control can withdraw that choice. No optional analytics is enabled. Notice copy and the Google Maps embed URL are structured WebsiteContent fields for the future staff editor.
@@ -34,7 +42,7 @@ The original GoDaddy contact form has optional Name, required Email and optional
 
 The homepage contact form submits to the user-provided Formspree endpoint `https://formspree.io/f/xeaelpdk`. Name is optional; email and message are required. It includes a honeypot, duplicate-submit protection, a 20-second timeout and accessible status messages. Success is displayed only after Formspree explicitly accepts the request. Email/telephone links remain available. Formspree dashboard settings control recipients, spam filtering and retention; inbox delivery and those settings must be confirmed by the owner. No secret key is needed in the browser. Preserve existing contact records according to district instructions.
 
-The district confirmed the effective 2026 tax rate of $0.988 per $100 on October 12, 2026 through the website owner. Supporting meeting minutes are forthcoming; no exact effective date or component rates have been supplied. Board terms and official coordinator/reporting contacts remain unspecified until confirmed. ADA, privacy and terms pages remain draft notices, not adopted district policies or compliance certification.
+The district confirmed the 2026 tax rate of $0.988 per $100 on October 12, 2026 through the website owner. The subsequently retrieved September 8 minutes now support the total-rate adoption; no separate effective date is inferred. Component sources and their discrepancy are identified on District Information. Board terms are attributed to the district listing; official coordinator/reporting contacts remain unspecified until confirmed. ADA, privacy and terms pages remain draft notices, not adopted district policies or compliance certification.
 
 See [official records request](migration/MCMUD16%20Official%20Records%20Request.md) and [admin model handoff](migration/Admin%20Portal%20Model.md).
 

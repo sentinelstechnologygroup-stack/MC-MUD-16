@@ -1,0 +1,34 @@
+{
+  "score": 4,
+  "summary": "Targeted local review: rules enforce public reading of published records and public PDF objects while restricting changes to verified staff with a trusted custom claim. Expanded emulator tests pass. This is not a live-configuration audit or a complete security certification.",
+  "scope": {
+    "district_project": "mcmud16-district",
+    "firestore_edition": "STANDARD",
+    "rules_reviewed": ["firebase/firestore.rules", "firebase/storage.rules"],
+    "tests": "npm run test:firebase: 4 suites passed with expanded assertions",
+    "live_mutations": "none",
+    "live_storage_and_auth_publishing": "not verified"
+  },
+  "checklist": {
+    "create_update_bypass": "Both require the same trusted staff authorization and Firestore validation; Storage overwrite/update/delete are denied.",
+    "authority_source": "Server-assigned districtAdmin claim and email_verified; client profile fields do not grant access.",
+    "business_logic": "Anonymous published-document reads and calendar reads pass; filtered catalog queries pass; private drafts and archived metadata reads fail.",
+    "resource_limits": "PDF creation limited to 20 MB; structured content values limited to 250000 characters and Firestore field count capped. General field length validation is incomplete.",
+    "type_safety": "Meeting fields, document basics and content strings validated. TaxRate and Consultant schemas are not fully validated in rules.",
+    "field_vs_identity": "Identity checks protect all mutations. No writable profile grants roles. Explicit allowed-field schemas remain a defense-in-depth improvement."
+  },
+  "findings": [
+    {
+      "check": "Type safety and allowed fields",
+      "severity": "minor",
+      "issue": "Privileged publication schemas are incomplete: there is no complete field allowlist or rules-level validation of financial fields and public URL protocols. Unauthorized clients are still denied writes.",
+      "recommendation": "Before live activation, complete entity-specific validation and test rejected malformed staff publications without changing anonymous read access."
+    },
+    {
+      "check": "Deployment and operational readiness",
+      "severity": "minor",
+      "issue": "Local access tests do not establish live staff provisioning, MFA, Storage/billing configuration, backups, catalog currency or the actual publishing path. An earlier 58-record catalog exists in the district database; the reviewed snapshot now contains 80 records.",
+      "recommendation": "Reconcile the reviewed catalog and complete an authorized upload-to-public-page test, backup/restore verification and staff access review before enabling live publishing. Existing public PDF links can remain hosted by Vercel."
+    }
+  ]
+}

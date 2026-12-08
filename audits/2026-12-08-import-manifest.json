@@ -1,0 +1,229 @@
+{
+  "review_date": "2026-12-08",
+  "source": "Jonathan Currey: MCMUD16 Website - Please Add",
+  "imported": [
+    {
+      "path": "/migrated/agenda-2025-04-08.pdf",
+      "title": "Meeting Agenda \u2014 April 8, 2025",
+      "date": "2025-04-08",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a672",
+      "source_filename": "AGENDA FOR April 08 2025.pdf",
+      "bytes": 100537,
+      "sha256": "dcf9f6a09998c19fe7594c3a8f7503f6ceab178953c81c43acd548551837b333"
+    },
+    {
+      "path": "/migrated/agenda-2025-08-12.pdf",
+      "title": "Meeting Agenda \u2014 August 12, 2025",
+      "date": "2025-08-12",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a676",
+      "source_filename": "AGENDA FOR August 12 2025.pdf",
+      "bytes": 163728,
+      "sha256": "2b462a4714083c405ba13b874538f1251f3f74547955e01c6529dac79517f148"
+    },
+    {
+      "path": "/migrated/agenda-2025-12-09.pdf",
+      "title": "Meeting Agenda \u2014 December 9, 2025",
+      "date": "2025-12-09",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a67a",
+      "source_filename": "AGENDA FOR December 9 2025.pdf",
+      "bytes": 150398,
+      "sha256": "cb75014831a67a226a5a25640c123057e798c08ab2ab045fdbdbc2a958f8f13d"
+    },
+    {
+      "path": "/migrated/agenda-2026-01-13.pdf",
+      "title": "Meeting Agenda \u2014 January 13, 2026",
+      "date": "2026-01-13",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a67b",
+      "source_filename": "AGENDA FOR January 13 2026.pdf",
+      "bytes": 148866,
+      "sha256": "4a57d86964e6140f3444f4998441f0941de73a1d92684c17d10679224800d3ad"
+    },
+    {
+      "path": "/migrated/agenda-2025-07-08.pdf",
+      "title": "Meeting Agenda \u2014 July 8, 2025",
+      "date": "2025-07-08",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a675",
+      "source_filename": "AGENDA FOR July 8 2025.pdf",
+      "bytes": 162349,
+      "sha256": "73c25e46f6de3d91877ebdacc178e1e57ef0ca8d12cf00cf8d5dd0ab62ebe6f1"
+    },
+    {
+      "path": "/migrated/agenda-2025-06-10.pdf",
+      "title": "Meeting Agenda \u2014 June 10, 2025",
+      "date": "2025-06-10",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a674",
+      "source_filename": "AGENDA FOR June 10 2025.pdf",
+      "bytes": 161223,
+      "sha256": "052a64bbc9d4448c3383cb6eeac3d762d874b06d593f452b069e5a8a83354f86"
+    },
+    {
+      "path": "/migrated/agenda-2025-03-11.pdf",
+      "title": "Meeting Agenda \u2014 March 11, 2025",
+      "date": "2025-03-11",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a671",
+      "source_filename": "AGENDA FOR March 11 2025.pdf",
+      "bytes": 101213,
+      "sha256": "b68f78428d892f2ab9b8a724d7ec360a493148eed52e89c1d23878af524fadb4"
+    },
+    {
+      "path": "/migrated/agenda-2025-05-13.pdf",
+      "title": "Meeting Agenda \u2014 May 13, 2025",
+      "date": "2025-05-13",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a673",
+      "source_filename": "AGENDA FOR May 13 2025.pdf",
+      "bytes": 99258,
+      "sha256": "eba863f931a9b210dd6bdb0192919fc2340f73819f699d8346a58079b0747073"
+    },
+    {
+      "path": "/migrated/agenda-2025-11-11.pdf",
+      "title": "Meeting Agenda \u2014 November 11, 2025",
+      "date": "2025-11-11",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a679",
+      "source_filename": "AGENDA FOR November 11 2025.pdf",
+      "bytes": 150517,
+      "sha256": "f3599728b3e1cfef3c4bfc4725e6fe1913f19b3dc208e5338458693301a64160"
+    },
+    {
+      "path": "/migrated/agenda-2025-10-14.pdf",
+      "title": "Meeting Agenda \u2014 October 14, 2025",
+      "date": "2025-10-14",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a678",
+      "source_filename": "AGENDA FOR October 14 2025.pdf",
+      "bytes": 162197,
+      "sha256": "713bf1cfbbc914fb651a0425928c1572d019fb8b188c45149ead696525bbd298"
+    },
+    {
+      "path": "/migrated/special-agenda-2025-03-09.pdf",
+      "title": "Special Meeting Agenda \u2014 March 9, 2025",
+      "date": "2025-03-09",
+      "category": "agenda",
+      "meeting_id": "6ac5540ba7af8c67aa52a670",
+      "source_filename": "SPECIAL AGENDA FOR March 9 2025.pdf",
+      "bytes": 32021,
+      "sha256": "aad76abcbdcc587e055ce27aaf140b6299b9bd644d1f2c43640e43538fcd04d2"
+    },
+    {
+      "path": "/migrated/minutes-2025-01-14.pdf",
+      "title": "Meeting Minutes \u2014 January 14, 2025",
+      "date": "2025-01-14",
+      "category": "minutes",
+      "meeting_id": "district-meeting-2025-01-14",
+      "source_filename": "MINUTES - January 14 2025.pdf",
+      "bytes": 99557,
+      "sha256": "bf854f6c84f63785123c002255f82b5350ea30811efea0c0a3260fae256ee6f9"
+    },
+    {
+      "path": "/migrated/minutes-2026-10-13.pdf",
+      "title": "Meeting Minutes \u2014 October 13, 2026",
+      "date": "2026-10-13",
+      "category": "minutes",
+      "meeting_id": "meeting-2026-10-13",
+      "source_filename": "MINUTES OF -  October 13 2026.pdf",
+      "bytes": 160428,
+      "sha256": "825d485525f080dea3471a2ce58e9b174ff5b7b7a5bf98f5c6ee37e6ee9fa7df"
+    }
+  ],
+  "duplicates": [
+    {
+      "name": "Add to Website/Minutes to add/AGENDA FOR June 9 2026.pdf",
+      "bytes": 146105,
+      "sha256": "5ab21745e5c4e4efeb57081ad5ee9f7aa2efa74103af84b10d3c02200eb43ba8",
+      "existing_public_copy": "public\\migrated\\38f6037f80d816d8.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF -  September 8 2026.pdf",
+      "bytes": 149332,
+      "sha256": "5dc099afc01afe0d40026885a537bb30aa1f840ef980e24bc6fa45c00652d08c",
+      "existing_public_copy": "public\\migrated\\minutes-of-september-8-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - April 14 2026.pdf",
+      "bytes": 145564,
+      "sha256": "4f0d188e72a88432b29d41aafb0de7bf0c3053e00fa9de54301a1813b378fdce",
+      "existing_public_copy": "public\\migrated\\minutes-of-april-14-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - August 11 2026.pdf",
+      "bytes": 146869,
+      "sha256": "bc04940a9e4b7d9c070008a7f535b3130151c581492229e002e67169f1eaa6a0",
+      "existing_public_copy": "public\\migrated\\minutes-of-august-11-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - August 26 2026.pdf",
+      "bytes": 148531,
+      "sha256": "6eceb4e49d910819ec994e82a04a5e56c50eeefae83c36fd8e065254ed3d5296",
+      "existing_public_copy": "public\\migrated\\minutes-of-august-26-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - July 14 2026.pdf",
+      "bytes": 145835,
+      "sha256": "4951cc5a8abdf343d3c95c9fdf66d5a887e00105fae51d7bbab3b08c13d5c5b9",
+      "existing_public_copy": "public\\migrated\\minutes-of-july-14-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - July 7 2026.pdf",
+      "bytes": 142619,
+      "sha256": "f0d0dc1f6fba07ca1f57cf8ae6e81fa2b4c931443d752be5691c56d955f7704a",
+      "existing_public_copy": "public\\migrated\\minutes-of-july-7-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - March 10 2026.pdf",
+      "bytes": 142815,
+      "sha256": "621bded4d2e07d0b3ecf594499530d4e2ddb309af817fae8ac3bdfd1bd6afd51",
+      "existing_public_copy": "public\\migrated\\minutes-of-march-10-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - March 21 2026.pdf",
+      "bytes": 130685,
+      "sha256": "3fdf055e5a892a43cfa65b26c3d8561346211ea07c4fa6d23ace33ad5a7646c0",
+      "existing_public_copy": "public\\migrated\\minutes-of-march-21-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - May 12 2026.pdf",
+      "bytes": 145979,
+      "sha256": "8f71f86634c2bff5f3d2b56a9ca2f80c80b01f7b77132c471a58a240053c4076",
+      "existing_public_copy": "public\\migrated\\minutes-of-may-12-2026.pdf"
+    },
+    {
+      "name": "Add to Website/Minutes to add/MINUTES OF - May 5 2026.pdf",
+      "bytes": 129813,
+      "sha256": "44aa731eb62ba42f25278120a6ca249549df30ac7a920bbc71a94348197ce18a",
+      "existing_public_copy": "public\\migrated\\minutes-of-may-5-2026.pdf"
+    }
+  ],
+  "held": [
+    {
+      "filename": "AGENDA FOR February 11 2025.pdf",
+      "sha256": "5951ffd87984f961361d82f5ddd17e56a68435bfebc35390559c5f74eefa2527",
+      "reason": "Printed meeting year is 2024."
+    },
+    {
+      "filename": "AGENDA FOR January 14 2025.pdf",
+      "sha256": "ff1f82204b22ec6cd902fefdc77fd06a50b826fb145aa123897690b5aafbf3bf",
+      "reason": "Printed meeting year is 2024."
+    },
+    {
+      "filename": "AGENDA FOR September 9 2025.pdf",
+      "sha256": "a6e1e7fd1a7cfdb3296ab3bb3480e0af66cf0939779ee76a73e8da38da079d67",
+      "reason": "Embedded FY2026 budget expense differs from existing district budget."
+    },
+    {
+      "filename": "SPECIAL MEETING AGENDA FOR February 4 2025.pdf",
+      "sha256": "c99e674ec342ec004bc3b2f5dcbcffccd490bf222fe274bb4fb3f47fd07eddfa",
+      "reason": "Printed meeting year is 2024."
+    }
+  ],
+  "document_count_before": 80,
+  "document_count_after": 93,
+  "shared_director_contact_confirmed": true
+}

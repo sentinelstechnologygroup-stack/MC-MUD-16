@@ -5,6 +5,8 @@ import { useEffect, useMemo, useState } from "react";
 import { ChevronLeft, ChevronRight, MapPin, Clock, FileText } from "lucide-react";
 import { district } from "@/api/districtClient";
 import SectionHead from "@/components/SectionHead";
+import DistrictMeetingInformation from "@/components/DistrictMeetingInformation";
+import DocumentList from "@/components/DocumentList";
 import {
   format,
   parseISO,
@@ -26,10 +28,13 @@ export default function Meetings() {
   const [meetings, setMeetings] = useState([]);
   const [loading, setLoading] = useState(true);
   const [cursor, setCursor] = useState(new Date());
+  const [archiveYear, setArchiveYear] = useState('');
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     Promise.all([district.entities.Meeting.filter({}, "date", 5000), publicDocuments.filter({category:{$in:["agenda","minutes"]}}, "-date", 5000)])
       .then(([items, agendas]) => { setRecords(agendas); const available = new Set(agendas.filter(d=>d.category==="agenda").map(d=>d.file_url)); setMeetings(items.map(m=>({...m,agenda_url:available.has(m.agenda_url) ? m.agenda_url : ""}))); })
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -73,6 +78,7 @@ export default function Meetings() {
   return (
     <div className="max-w-7xl mx-auto px-5 lg:px-12 pt-16 pb-20">
       <SectionHead level={1} title="Meetings" /><p className="text-[#39566a] mb-6">{schedule.description}</p>
+      {error && <p role="alert" className="mb-6 text-red-900">Meeting records could not be loaded. Refresh or contact the district for the current notice.</p>}
       <p className="text-muted-foreground mb-8 max-w-2xl">
         Each posted agenda provides the meeting location, time and attendance instructions.
         Confirm those details before attending; locations and arrangements may change.
@@ -189,6 +195,8 @@ export default function Meetings() {
           </div>
         </div>
       </div>
+      <section className="mt-12" aria-labelledby="meeting-archive-heading"><h2 id="meeting-archive-heading" className="font-heading text-2xl text-[#143c58] mb-4">Meeting Notices &amp; Minutes Archive</h2><p className="text-sm text-[#39566a] mb-4">Published records are retained by meeting date. A notice describes a scheduled meeting; it does not establish that an action was approved.</p><label className="text-sm font-semibold">Meeting year<select className="block border rounded p-3 mt-2 mb-5" value={archiveYear} onChange={event => setArchiveYear(event.target.value)}><option value="">All years</option>{[...new Set(records.map(record => record.date?.slice(0, 4)).filter(Boolean))].sort().reverse().map(year => <option key={year}>{year}</option>)}</select></label><DocumentList documents={records.filter(record => !archiveYear || record.date?.startsWith(archiveYear))} loading={loading}/></section>
+      <DistrictMeetingInformation/>
     </div>
   );
 }

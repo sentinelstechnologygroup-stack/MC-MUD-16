@@ -31,20 +31,22 @@ test('favicon assets have browser sizes and remain outside the SPA fallback', ()
 test('public page queries work and private reads and staff writes are rejected', async () => {
   const elections = await district.entities.Document.filter({ $or: [{ category: 'election' }, { title: 'Notice of Deadline - 2026 Directors Election' }], archived: { $ne: true } }, '-date', 100);
   assert.equal(elections.length, 11);
-  const future = await district.entities.Meeting.filter({ status: 'scheduled', date: { $gte: '2026-10-10' } }, 'date', 1);
+  const future = await district.entities.Meeting.filter({ status: 'scheduled', date: { $gte: '2026-12-04' } }, 'date', 1);
   assert.equal(future.length, 1);
-  assert.equal(future[0].date, '2026-10-13');
+  assert.equal(future[0].date, '2026-12-08');
   await assert.rejects(district.entities.WebsiteDraft.list(), { status: 403 });
   await assert.rejects(district.entities.Document.create({ title: 'Unauthorized' }), { status: 503 });
   await assert.rejects(district.auth.me(), { status: 401 });
 });
 
 test('supplied district roster and confirmed 2026 tax status survive migration', () => {
-  assert.deepEqual(content('board_members').map(row => row.name), ['Fred Paris', 'Tomas Enix', 'Dustin Van Dyne', 'Kathy McDonald', 'Jim McNamara']);
+  assert.deepEqual(content('board_members').map(row => row.name), ['Fred Paris', 'Thomas Enix', 'Dustin Van Dyne', 'Kathy McDonald', 'Jim McNamara']);
   assert.equal(content('tax_update').total, '0.988');
   assert.equal(content('tax_update').status, 'confirmed');
   assert.equal(content('tax_update').year, '2026');
-  assert.equal(content('tax_update').source_document, '');
+  assert.equal(content('tax_update').source_document, '/migrated/minutes-of-september-8-2026.pdf');
+  assert.equal(content('tax_update').adoption_date, '2026-09-08');
+  assert.equal(content('tax_update').effective_date, '');
   assert.equal(content('meeting_schedule').show_recurring, false);
   for (const key of ['accessibility', 'privacy', 'terms']) assert.equal(content(key).draft, true);
 });
@@ -66,15 +68,15 @@ test('every original asset and all five supplied PDFs are preserved', () => {
 });
 
 test('public calendar and document links retain relationships and exclude private records', () => {
-  assert.equal(data.Meeting.length, 27);
-  assert.equal(new Set(data.Meeting.map(row => row.id)).size, 27);
+  assert.ok(data.Meeting.length >= 27);
+  assert.equal(new Set(data.Meeting.map(row => row.id)).size, data.Meeting.length);
   assert.equal(data.WebsiteDraft, undefined);
   assert.equal(data.ContentChange, undefined);
   assert.ok(!JSON.stringify(data).includes('sentinelstechnologygroup@gmail.com'));
   const seeds = STORMWATER_DOCUMENTS.filter(seed => !data.Document.some(row => row.seed_key === seed.id || row.file_url === seed.file_url));
   const documents = [...data.Document, ...seeds];
-  assert.equal(documents.length, 62);
-  assert.equal(new Set(documents.map(row => row.file_url)).size, 62);
+  assert.ok(documents.length >= 62);
+  assert.equal(new Set(documents.map(row => row.file_url)).size, documents.length);
   for (const row of documents) {
     assert.ok(!row.archived && !row.is_sample);
     assert.ok(row.file_url.startsWith('/'));

@@ -135,6 +135,7 @@ export default function Home() {
                 <p className="text-[#476477] mt-1">
                   {format(parseISO(nextMeeting.date), "EEEE, MMMM d, yyyy")} · {nextMeeting.time}
                 </p>
+                {nextMeeting.location && <p className="text-[#476477] mt-1">{nextMeeting.location}</p>}
                 {nextMeeting.notes && (
                   <p className="text-sm text-muted-foreground mt-2">{nextMeeting.notes}</p>
                 )}

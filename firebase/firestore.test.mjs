@@ -1,16 +1,19 @@
 import { readFile } from 'node:fs/promises';
 import { test, after } from 'node:test';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
-import { doc, getDoc, setDoc, deleteDoc } from 'firebase/firestore';
-import { ref, uploadBytes } from 'firebase/storage';
+import { collection, doc, getDoc, getDocs, query, where, setDoc, deleteDoc } from 'firebase/firestore';
+import { ref, uploadBytes, getMetadata, updateMetadata, deleteObject } from 'firebase/storage';
 const env = await initializeTestEnvironment({projectId:'demo-mcmud16-tests',firestore:{host:'127.0.0.1',port:8087,rules:await readFile('firebase/firestore.rules','utf8')},storage:{host:'127.0.0.1',port:9197,rules:await readFile('firebase/storage.rules','utf8')}});
 after(()=>env.cleanup());
 const guest = env.unauthenticatedContext().firestore();
 const unapproved = env.authenticatedContext('visitor',{email:'visitor@example.test',email_verified:true}).firestore();
 const staff = env.authenticatedContext('approved',{districtAdmin:true,email_verified:true,email:'staff@example.test'}).firestore();
 test('public records are readable but drafts and archived metadata are private',async()=>{
- await env.withSecurityRulesDisabled(async context=>{const db=context.firestore();await setDoc(doc(db,'WebsiteContent','board'),{key:'board_members',value:'[]'});await setDoc(doc(db,'WebsiteDraft','draft'),{key:'board_members',value:'[]'});await setDoc(doc(db,'Document','removed'),{archived:true});});
+ await env.withSecurityRulesDisabled(async context=>{const db=context.firestore();await setDoc(doc(db,'WebsiteContent','board'),{key:'board_members',value:'[]'});await setDoc(doc(db,'WebsiteDraft','draft'),{key:'board_members',value:'[]'});await setDoc(doc(db,'Document','removed'),{archived:true});await setDoc(doc(db,'Document','published'),{title:'Public agenda',archived:false,file_url:'/public-agenda.pdf'});});
  await assertSucceeds(getDoc(doc(guest,'WebsiteContent','board')));
+ await assertSucceeds(getDoc(doc(guest,'Document','published')));
+ await assertSucceeds(getDocs(query(collection(guest,'Document'),where('archived','==',false))));
+ await assertFails(getDocs(collection(guest,'Document')));
  await assertFails(getDoc(doc(guest,'WebsiteDraft','draft')));
  await assertFails(getDoc(doc(guest,'Document','removed')));
 });
@@ -19,6 +22,10 @@ test('only verified staff claims can write and meeting validation is enforced',a
  await assertFails(setDoc(doc(guest,'Meeting','new'),meeting));
  await assertFails(setDoc(doc(unapproved,'Meeting','new'),meeting));
  await assertSucceeds(setDoc(doc(staff,'Meeting','new'),meeting));
+ await assertSucceeds(getDoc(doc(guest,'Meeting','new')));
+ const unverified = env.authenticatedContext('unverified',{districtAdmin:true,email_verified:false,email:'unverified@example.test'}).firestore();
+ await assertFails(setDoc(doc(unverified,'Meeting','unverified'),meeting));
+ await assertFails(setDoc(doc(unapproved,'Users','visitor'),{role:'admin',districtAdmin:true}));
  await assertFails(setDoc(doc(staff,'Meeting','invalid'),{...meeting,type:'unknown'}));
  await assertFails(deleteDoc(doc(staff,'Meeting','new')));
 });
@@ -34,6 +41,11 @@ test('PDF uploads require verified staff and cannot overwrite original files',as
  const bytes=new TextEncoder().encode('%PDF-1.7 test only');
  await assertFails(uploadBytes(ref(env.unauthenticatedContext().storage(),'public-documents/guest.pdf'),bytes,{contentType:'application/pdf'}));
  await assertSucceeds(uploadBytes(ref(storage,'public-documents/test.pdf'),bytes,{contentType:'application/pdf'}));
+ await assertSucceeds(getMetadata(ref(env.unauthenticatedContext().storage(),'public-documents/test.pdf')));
+ await assertFails(uploadBytes(ref(env.authenticatedContext('visitor',{email_verified:true}).storage(),'public-documents/visitor.pdf'),bytes,{contentType:'application/pdf'}));
+ await assertFails(uploadBytes(ref(env.authenticatedContext('unverified',{districtAdmin:true,email_verified:false}).storage(),'public-documents/unverified.pdf'),bytes,{contentType:'application/pdf'}));
  await assertFails(uploadBytes(ref(storage,'public-documents/test.pdf'),new TextEncoder().encode('%PDF-1.7 replacement test'),{contentType:'application/pdf'}));
  await assertFails(uploadBytes(ref(storage,'public-documents/script.pdf'),bytes,{contentType:'text/javascript'}));
+ await assertFails(updateMetadata(ref(storage,'public-documents/test.pdf'),{contentType:'text/html'}));
+ await assertFails(deleteObject(ref(storage,'public-documents/test.pdf')));
 });

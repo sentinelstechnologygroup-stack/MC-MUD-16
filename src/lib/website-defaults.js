@@ -4,51 +4,62 @@ export const WEBSITE_DEFAULTS = {
       "name": "Fred Paris",
       "role": "President",
       "term_expires": "May 2028",
-      "public_contact": "",
+      "public_contact": "Coats Rose, PC — shared district contact",
       "vacant": false,
       "service_basis": "Not specified",
       "service_start": "",
-      "source_document": ""
+      "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
+      "uses_district_contact": true
     },
     {
-      "name": "Tomas Enix",
+      "name": "Thomas Enix",
       "role": "Vice-President",
       "term_expires": "May 2028",
-      "public_contact": "",
+      "public_contact": "Coats Rose, PC — shared district contact",
       "vacant": false,
       "service_basis": "Not specified",
       "service_start": "",
-      "source_document": ""
+      "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
+      "uses_district_contact": true
     },
     {
       "name": "Dustin Van Dyne",
       "role": "Secretary",
-      "term_expires": "",
-      "public_contact": "",
+      "term_expires": "May 2030",
+      "public_contact": "Coats Rose, PC — shared district contact",
       "vacant": false,
       "service_basis": "Not specified",
       "service_start": "",
-      "source_document": ""
+      "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
+      "uses_district_contact": true
     },
     {
       "name": "Kathy McDonald",
       "role": "Assistant Secretary",
-      "term_expires": "",
-      "public_contact": "",
+      "term_expires": "May 2030",
+      "public_contact": "Coats Rose, PC — shared district contact",
       "vacant": false,
-      "service_basis": "Not specified",
-      "service_start": "",
-      "source_document": ""
+      "service_basis": "Appointed",
+      "service_start": "July 14, 2026",
+      "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
+      "service_source_document": "/migrated/minutes-of-july-14-2026.pdf",
+      "uses_district_contact": true
     },
     {
       "name": "Jim McNamara",
       "role": "Assistant Secretary",
-      "term_expires": "",
-      "public_contact": "",
+      "term_expires": "May 2030",
+      "public_contact": "Coats Rose, PC — shared district contact",
       "vacant": false,
       "service_basis": "Not specified",
       "service_start": "",
-      "source_document": ""
+      "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+      "term_source_url": "https://districtdirectory.org/montgomery-county/montgomery-county-municipal-utility-district-no-16/",
+      "uses_district_contact": true
     }
   ],
   "contacts": {
@@ -66,13 +77,16 @@ export const WEBSITE_DEFAULTS = {
     "total": "0.988",
     "year": "2026",
     "effective_date": "",
+    "adoption_date": "2026-09-08",
     "status": "confirmed",
-    "source_document": "",
-    "note": "The district has confirmed the effective 2026 tax rate. Supporting meeting minutes will be posted when provided."
-},
+    "source_document": "/migrated/minutes-of-september-8-2026.pdf",
+    "note": "The September 8, 2026 meeting minutes record approval of the total tax rate and the order levying taxes. Component rates and source notes are on the District Information page."
+  },
   "meeting_schedule": {
-    "description": "Refer to each posted meeting notice for the confirmed date, time and location.",
-    "show_recurring": false
+    "description": "Regular meetings are generally held on the second Tuesday of the month at 7:00 p.m. Refer to each published agenda for the confirmed date, time, location and attendance instructions.",
+    "show_recurring": false,
+    "location": "Recent regular meeting notices list the EMC Community Development Center, 16401 1st St, Splendora, TX 77372. Special meeting locations may differ.",
+    "source_document": "/migrated/agenda-for-december-8-2026.pdf"
   },
   "alert": {
     "enabled": false,
@@ -108,7 +122,46 @@ export const WEBSITE_DEFAULTS = {
     }
   ],
   "budget_summary": {
-    "body": "Refer to the adopted budget documents above for revenue, expenses and tax allocations for each fiscal year. Historical budgets remain available for reference."
+    "body": "The district fiscal year runs from October 1 through September 30. The table summarizes the operating-budget amounts in the original budget documents. Tax years and fiscal years are shown separately.",
+    "fiscal_years": [
+      {
+        "year": 2027,
+        "income": 1015860,
+        "expenses": 900201,
+        "maintenance_tax_revenue": 479370,
+        "source_document": "/migrated/mcmud016_budget_2027.pdf"
+      },
+      {
+        "year": 2026,
+        "income": 890668,
+        "expenses": 867276,
+        "maintenance_tax_revenue": 414168,
+        "source_document": "/migrated/mcmud016_budget_2026.pdf"
+      },
+      {
+        "year": 2025,
+        "income": 750322,
+        "expenses": 734844,
+        "maintenance_tax_revenue": 417797,
+        "source_document": "/migrated/e78c8cc25d9706d0.pdf"
+      }
+    ],
+    "debt_estimates": [
+      {
+        "year": 2026,
+        "amount": 186229
+      },
+      {
+        "year": 2025,
+        "amount": 118087
+      },
+      {
+        "year": 2024,
+        "amount": 120915
+      }
+    ],
+    "debt_source_document": "/migrated/mcmud016_budget_2027.pdf",
+    "debt_note": "The source budget lists these debt-service revenue estimates by tax year. They are not identified as a complete fiscal-year debt-service budget. Contact the district for the applicable debt-service fund budget."
   },
   "stormwater_text": {
     "intro": "Clean water starts where the rain falls. Learn about MUD 16’s stormwater program, explore the district’s documents, and find simple ways to reduce pollution at home.",

@@ -5,16 +5,19 @@ import { useEffect, useState } from "react";
 import { district } from "@/api/districtClient";
 import SectionHead from "@/components/SectionHead";
 import DocumentList from "@/components/DocumentList";
+import BudgetSummary from "@/components/BudgetSummary";
+import DistrictMeetingInformation from "@/components/DistrictMeetingInformation";
 
 export default function DistrictInformation() {
   const members = useWebsiteContent("board_members");
-  const budgetSummary = useWebsiteContent("budget_summary");
+  const contacts = useWebsiteContent("contacts");
   const [budgets, setBudgets] = useState([]);
   const [reports, setReports] = useState([]);
   const [taxHearings, setTaxHearings] = useState([]);
   const [rates, setRates] = useState([]);
   const publishedRates = useWebsiteContent("tax_history",rates);
   const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(false);
 
   useEffect(() => {
     Promise.all([
@@ -29,6 +32,7 @@ export default function DistrictInformation() {
         setTaxHearings(th);
         setRates(t);
       })
+      .catch(() => setError(true))
       .finally(() => setLoading(false));
   }, []);
 
@@ -50,22 +54,32 @@ export default function DistrictInformation() {
               {m.vacant ? "Vacant" : m.name}
             </p>
             <p className="text-sm mt-2">{m.term_expires ? `Term ends: ${m.term_expires}` : "Term end date: Pending district confirmation"}</p>
-            {m.public_contact&&<p className="text-sm mt-2">{m.public_contact}</p>}
+            {m.term_source_url && <a className="text-xs underline text-[#0c617b] mt-2 block" href={m.term_source_url} target="_blank" rel="noreferrer">Term source: district listing</a>}
+            {m.uses_district_contact ? <div className="text-sm mt-3 space-y-2 text-[#39566a]">
+              <p className="font-semibold">Official contact — Coats Rose, PC</p>
+              <p>{contacts.mailing}</p>
+              <a className="block underline text-[#0c617b]" href={'tel:' + contacts.phone.replace(/[^+0-9]/g, '')}>{contacts.phone}</a>
+              <a className="block underline text-[#0c617b] break-words" href={'mailto:' + contacts.email}>{contacts.email}</a>
+            </div> : m.public_contact && <p className="text-sm mt-2">{m.public_contact}</p>}
             {m.service_basis&&m.service_basis!=="Not specified"&&<p className="text-sm mt-2">{m.service_basis}{m.service_start?" · Service began "+m.service_start:""}</p>}
             {m.source_document&&<a className="text-sm underline text-[#0c617b] mt-2 block" href={m.source_document} target="_blank" rel="noreferrer">Supporting official record (PDF)</a>}
+            {m.service_source_document && <a className="text-sm underline text-[#0c617b] mt-2 block" href={m.service_source_document} target="_blank" rel="noreferrer">Appointment record (PDF)</a>}
 
           </div>
         ))}
       </div>
 
       <div className="mb-10"><DistrictContacts/></div>
+      <p className="text-sm text-[#39566a] mb-8">Coats Rose is the official contact for all five directors. Identify the director in your correspondence so the district can route your request.</p>
+      {error && <p role="alert" className="mb-6 text-red-900">Some district records could not be loaded. Refresh to try again or contact the district for copies.</p>}
       <h2 className="font-heading text-2xl text-[#143c58] mb-2">Budget Information</h2>
       <DocumentList documents={budgets} loading={loading} />
-      <p className="mt-6 p-6 bg-[#edf4f5] whitespace-pre-line text-sm">{budgetSummary.body}</p>
+      <BudgetSummary/>
 
       <h2 className="font-heading text-2xl text-[#143c58] mt-14 mb-2">
         Financial Information (Annual Audit)
       </h2>
+      <p className="text-sm text-[#39566a] mb-4">Most recent report in this library: {reports[0]?.title || (loading ? 'loading…' : 'contact the district for the latest audit')}. Historical reports are retained below.</p>
       <DocumentList documents={reports} loading={loading} />
 
       <h2 className="font-heading text-2xl text-[#143c58] mt-14 mb-2">Notice of Tax Hearing</h2>
@@ -73,23 +87,25 @@ export default function DistrictInformation() {
 
       <h2 className="font-heading text-2xl text-[#143c58] mt-14 mb-5">Tax Information</h2>
       <div className="mb-6"><TaxUpdate/></div>
-      <div className="overflow-x-auto">
-        <table className="w-full text-sm">
+      <div className="overflow-x-auto" role="region" aria-label="Tax rate table; scroll horizontally for all columns" tabIndex={0}>
+        <table className="w-full min-w-[640px] text-sm">
+          <caption className="text-left text-[#39566a] pb-3">Tax rates per $100 of assessed valuation. Component sources are identified below.</caption>
           <thead>
             <tr className="border-b border-[#cbdcde] text-left text-muted-foreground">
-              <th className="py-3 font-semibold">Year</th>
-              <th className="py-3 font-semibold">Total Rate (per $100)</th>
-              <th className="py-3 font-semibold">Maintenance & Operations</th>
-              <th className="py-3 font-semibold">Debt Service</th>
+              <th scope="col" className="py-3 pr-4 font-semibold">Tax year</th>
+              <th scope="col" className="py-3 pr-4 font-semibold">Total Rate (per $100)</th>
+              <th scope="col" className="py-3 pr-4 font-semibold">Maintenance & Operations</th>
+              <th scope="col" className="py-3 pr-4 font-semibold">Debt Service</th>
+              <th scope="col" className="py-3 font-semibold">Component source</th>
             </tr>
           </thead>
           <tbody>
             {publishedRates.map((r) => (
               <tr key={r.id||r.year} className="border-b border-[#eef3f4]">
-                <td className="py-3 font-medium text-foreground">
+                <th scope="row" className="py-3 pr-4 text-left font-medium text-foreground">
                   {r.year}
 
-                </td>
+                </th>
                 <td className="py-3">${Number(r.total).toFixed(3)}</td>
                 <td className="py-3">
                   {r.maintenance_operations != null && r.maintenance_operations !== ""
@@ -99,11 +115,14 @@ export default function DistrictInformation() {
                 <td className="py-3">
                   {r.debt_service != null && r.debt_service !== "" ? `$${Number(r.debt_service).toFixed(3)}` : "—"}
                 </td>
+                <td className="py-3 pl-4">{r.source_document ? <a href={r.source_document} className="underline text-[#0c617b]" target="_blank" rel="noreferrer">{r.source_label || 'Supporting record (PDF)'}</a> : 'Historical district record'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
+      <p className="mt-5 text-sm text-[#39566a]">The 2026 components shown follow the FY2027 budget: M&amp;O $0.718 and debt service $0.270. The September 8 minutes record the adopted total of $0.988, but print a different M&amp;O amount that does not add to that total. Contact the district for the signed levy order to resolve this discrepancy. The hearing notices above describe proposed rates; they are not adoption orders.</p>
+      <DistrictMeetingInformation/>
     </div>
   );
 }
