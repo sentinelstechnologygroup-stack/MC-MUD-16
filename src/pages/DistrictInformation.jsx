@@ -54,7 +54,6 @@ export default function DistrictInformation() {
               {m.vacant ? "Vacant" : m.name}
             </p>
             <p className="text-sm mt-2">{m.term_expires ? `Term ends: ${m.term_expires}` : "Term end date: Pending district confirmation"}</p>
-            {m.term_source_url && <a className="text-xs underline text-[#0c617b] mt-2 block" href={m.term_source_url} target="_blank" rel="noreferrer">Term source: district listing</a>}
             {m.uses_district_contact ? <div className="text-sm mt-3 space-y-2 text-[#39566a]">
               <p className="font-semibold">Official contact — Coats Rose, PC</p>
               <p>{contacts.mailing}</p>

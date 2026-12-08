@@ -20,7 +20,7 @@ Until activation, public content changes require updating the reviewed snapshot 
 
 ## Deployment
 
-Vercel project: `mcmud16`, under Patrick's projects. The build is Vite with `dist` output. `vercel.json` supports direct page navigation. The custom district domain has not been moved; connecting it requires a separate cutover after district approval and final checks.
+Vercel project: `mcmud16`, under Patrick's projects. The build is Vite with `dist` output. `vercel.json` supports direct page navigation. On December 8, 2026, the owner authorized connecting `mcmud16.com`; it is attached to this project with Vercel DNS. The duplicate `mcmud-16.vercel.app` project domain was removed and that duplicate project was disconnected from GitHub. Use only the linked `mcmud16` project for future deployments. The duplicate project is retained without its main domain or Git connection to preserve deployment history.
 
 Keep `.env.local`, `.vercel`, private exports and temporary migration material out of Git. `.vercelignore` excludes migration material and legacy schemas from deployed files.
 
