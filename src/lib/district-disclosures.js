@@ -1,5 +1,4 @@
 export const TCEQ_DISTRICTS_URL = 'https://www.tceq.texas.gov/waterdistricts';
-export const TCEQ_PETITION_URL = 'https://www.tceq.texas.gov/downloads/water-districts/forms/form-20863.pdf';
 export const STATE_DISTRICT_DATABASE_URL = 'https://spdpid.comptroller.texas.gov/';
 
 export function budgetChange(current, previous) {
